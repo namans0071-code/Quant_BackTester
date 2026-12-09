@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "fastapi",
+  "buildCommand": "npm --prefix Shourya ci && npm --prefix Shourya run build",
+  "functions": {
+    "**": {
+      "maxDuration": 30,
+      "excludeFiles": "{tests/**,Shourya/node_modules/**,Shourya/src/**,*.mp4,**/*.pyc,**/__pycache__/**,.pytest_cache/**}"
+    }
+  }
+}

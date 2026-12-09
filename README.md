@@ -17,9 +17,9 @@ A full-stack desktop & web quantitative stock market strategy backtester built w
 
 ## 🚀 How to Run
 
-1. Install Python dependencies:
+1. Install Python dependencies (use `requirements-desktop.txt` for the PySide6 desktop app, or `requirements.txt` for the web/API server only):
    ```bash
-   pip install -r requirements.txt
+   pip install -r requirements-desktop.txt
    ```
 2. Launch the native desktop app (starts FastAPI locally + opens PySide6 window):
    ```bash

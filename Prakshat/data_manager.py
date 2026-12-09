@@ -12,9 +12,26 @@ import os  # Standard library module for filesystem paths and directory creation
 import pandas as pd  # Data analysis library used for DataFrames and date slicing
 import yfinance as yf  # Unofficial Yahoo Finance API wrapper for downloading stock data
 
-# Compute the root 'data/' directory path relative to this file (StockBackTest/data)
-CACHE_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
-os.makedirs(CACHE_DIR, exist_ok=True)  # Create the cache folder automatically if it does not exist
+# Read-only bundled data/ directory inside repository (StockBackTest/data)
+BUNDLED_CACHE_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
+
+
+def _resolve_writable_cache_dir() -> str:
+    """Use /tmp on serverless read-only filesystems (e.g. Vercel), else repo data/."""
+    if os.environ.get("VERCEL") or os.environ.get("VERCEL_ENV"):
+        tmp_dir = "/tmp/quantsim_data"
+        os.makedirs(tmp_dir, exist_ok=True)
+        return tmp_dir
+    try:
+        os.makedirs(BUNDLED_CACHE_DIR, exist_ok=True)
+        return BUNDLED_CACHE_DIR
+    except OSError:
+        tmp_dir = os.path.join(os.environ.get("TMPDIR", "/tmp"), "quantsim_data")
+        os.makedirs(tmp_dir, exist_ok=True)
+        return tmp_dir
+
+
+CACHE_DIR = _resolve_writable_cache_dir()
 
 
 def fetch_stock_data(ticker: str, start_date: str = "2020-01-01", end_date: str = None, use_cache: bool = True) -> pd.DataFrame:
@@ -31,15 +48,17 @@ def fetch_stock_data(ticker: str, start_date: str = "2020-01-01", end_date: str 
         pd.DataFrame: Cleaned DataFrame with DatetimeIndex and ['Open', 'High', 'Low', 'Close', 'Volume']
     """
     safe_ticker = ticker.replace("^", "").replace(".", "_")  # Sanitize special ticker chars ('^', '.') for valid Windows/Linux filenames
-    cache_path = os.path.join(CACHE_DIR, f"{safe_ticker}.csv")  # Full path to the cached CSV file for this ticker
+    cache_path = os.path.join(CACHE_DIR, f"{safe_ticker}.csv")  # Writable runtime cache path (/tmp on Vercel or local data/)
+    bundled_cache_path = os.path.join(BUNDLED_CACHE_DIR, f"{safe_ticker}.csv")  # Bundled read-only CSV cache
+    read_cache_path = cache_path if os.path.exists(cache_path) else (bundled_cache_path if os.path.exists(bundled_cache_path) else None)
 
     requested_start = pd.to_datetime(start_date).tz_localize(None)  # Parse start_date into a timezone-naive pandas Timestamp
     requested_end = pd.to_datetime(end_date).tz_localize(None) if end_date else None  # Parse optional end_date or leave as None
 
     cached_df_available = None  # Holds any valid cached DataFrame as an offline fallback
-    if os.path.exists(cache_path):  # Check if a local CSV cache already exists on disk
+    if read_cache_path is not None:  # Check if a local CSV cache exists in runtime cache or bundled data/
         try:
-            cached_df = pd.read_csv(cache_path, index_col=0, parse_dates=True)  # Load CSV with column 0 parsed as DatetimeIndex
+            cached_df = pd.read_csv(read_cache_path, index_col=0, parse_dates=True)  # Load CSV with column 0 parsed as DatetimeIndex
             if hasattr(cached_df.index, 'tz') and cached_df.index.tz is not None:  # Check if index carries timezone info
                 cached_df.index = cached_df.index.tz_localize(None)  # Strip timezone so date comparisons never raise TypeError
             else:
