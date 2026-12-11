@@ -9,8 +9,8 @@ ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # Resolv
 if ROOT_DIR not in sys.path:  # Ensure member packages are importable
     sys.path.insert(0, ROOT_DIR)  # Prepend root path
 
-from Naman.engine import BacktestEngine  # Import Naman's core backtest engine
-from Rounak import AVAILABLE_STRATEGIES  # Import Rounak's 5 registered strategies
+from backend.engine import BacktestEngine  # Core backtest engine
+from strategies import AVAILABLE_STRATEGIES  # Registered 5 trading strategies
 
 
 def test_strategies():
@@ -23,10 +23,10 @@ def test_strategies():
     print("RUNNING AUTOMATED VERIFICATION FOR ALL 5 STRATEGIES")  # Header text
     print("=" * 60)  # Banner separator
 
-    for strat_name in AVAILABLE_STRATEGIES.keys():  # Loop through each of Rounak's 5 strategies
+    for strat_name in AVAILABLE_STRATEGIES.keys():  # Loop through each registered strategy
         print(f"\nTesting: {strat_name} on {ticker}...")  # Status log
         try:
-            res = engine.run_backtest(  # Execute single backtest via Naman's engine
+            res = engine.run_backtest(  # Execute single backtest via BacktestEngine
                 ticker=ticker,
                 strategy_name=strat_name,
                 start_date=start_date,

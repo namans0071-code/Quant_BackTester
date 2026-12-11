@@ -10,13 +10,13 @@ ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # Resolv
 if ROOT_DIR not in sys.path:  # Ensure member folders are importable
     sys.path.insert(0, ROOT_DIR)  # Prepend project root
 
-from Naman.engine import BacktestEngine  # Naman's backend orchestrator
-from Prakshat.presets import get_currency_symbol  # Prakshat's currency helper
-from Rounak.lump_sum import LumpSumStrategy  # Rounak's Strategy 1
-from Rounak.buying_dips import BuyingDipsStrategy  # Rounak's Strategy 2
-from Rounak.sip import SIPStrategy  # Rounak's Strategy 3
-from Rounak.target_stop_loss import TargetStopLossStrategy  # Rounak's Strategy 4
-from Rounak.moving_average import MovingAverageCrossoverStrategy  # Rounak's Strategy 5
+from backend.engine import BacktestEngine  # Backend orchestrator
+from market_data.presets import get_currency_symbol  # Currency helper
+from strategies.lump_sum import LumpSumStrategy  # Strategy 1
+from strategies.buying_dips import BuyingDipsStrategy  # Strategy 2
+from strategies.sip import SIPStrategy  # Strategy 3
+from strategies.target_stop_loss import TargetStopLossStrategy  # Strategy 4
+from strategies.moving_average import MovingAverageCrossoverStrategy  # Strategy 5
 
 
 def test_currency_symbols():

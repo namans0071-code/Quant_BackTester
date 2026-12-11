@@ -10,16 +10,16 @@ if ROOT_DIR not in sys.path:  # Ensure member packages are importable
     sys.path.insert(0, ROOT_DIR)  # Prepend root directory
 
 from PySide6.QtWidgets import QApplication  # Qt GUI application container
-from Naman.app import MainWindow, _find_free_port, start_backend_server  # Naman's desktop shell & server launcher
+from backend.app import MainWindow, _find_free_port, start_backend_server  # Desktop shell & server launcher
 
 
 def test_tab_flow():
-    """Starts Naman's FastAPI backend on a free port and verifies Shourya's ShadCN UI loads in MainWindow."""
+    """Starts FastAPI backend on a free port and verifies ShadCN UI loads in MainWindow."""
     app = QApplication.instance() or QApplication(sys.argv)  # Reuse or create QApplication
 
     port = _find_free_port(8100)  # Find free local test port
     server = start_backend_server(port)  # Start background Uvicorn server
-    url = f"http://127.0.0.1:{port}/"  # Root URL serving Shourya/dist/index.html
+    url = f"http://127.0.0.1:{port}/"  # Root URL serving frontend/dist/index.html
 
     try:
         window = MainWindow(url)  # Initialize native PySide6 desktop shell pointing at FastAPI

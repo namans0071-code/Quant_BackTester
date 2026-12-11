@@ -4,14 +4,14 @@ A full-stack desktop & web quantitative stock market strategy backtester built w
 
 ---
 
-## 👥 Team Structure & Module Attribution
+## 📦 Architecture & Modules
 
-| Team Member | Folder | Assigned Responsibility | Documentation |
+| Module | Folder | Responsibility | Documentation |
 | :--- | :--- | :--- | :--- |
-| **Shourya** | [`Shourya/`](./Shourya) | **ShadCN UI Workstation** (React + Tailwind + Radix primitives, `Ctrl+K` Command Palette, Theme Switcher, KPI Cards, Trade Log & Leaderboard) | [Shourya/README.md](./Shourya/README.md) |
-| **Rounak** | [`Rounak/`](./Rounak) | **Code for the 5 Quantitative Trading Strategies** & `BaseStrategy` ABC | [Rounak/README.md](./Rounak/README.md) |
-| **Prakshat** | [`Prakshat/`](./Prakshat) | **Finance API & Charts API Integration** (`yfinance`, Yahoo Search, CSV Cache, JSON Serializer & TradingView Lightweight Charts v5 React components) | [Prakshat/README.md](./Prakshat/README.md) |
-| **Naman** | [`Naman/`](./Naman) | **Backend & Full App Bridge** (Metrics math, `BacktestEngine`, FastAPI REST server & PySide6 native desktop shell) | [Naman/README.md](./Naman/README.md) |
+| **Frontend UI** | [`frontend/`](./frontend) | **ShadCN UI Workstation** (React + Tailwind + Radix primitives, `Ctrl+K` Command Palette, Theme Switcher, KPI Cards, Trade Log & Leaderboard) | [frontend/README.md](./frontend/README.md) |
+| **Strategies** | [`strategies/`](./strategies) | **5 Quantitative Trading Strategies** & `BaseStrategy` ABC | [strategies/README.md](./strategies/README.md) |
+| **Market Data & Charts** | [`market_data/`](./market_data) | **Finance API & Charts Integration** (`yfinance`, Yahoo Search, CSV Cache, JSON Serializer & TradingView Lightweight Charts v5 React components) | [market_data/README.md](./market_data/README.md) |
+| **Backend & App Bridge** | [`backend/`](./backend) | **Backend Engine & API Server** (Metrics math, `BacktestEngine`, FastAPI REST server & PySide6 native desktop shell) | [backend/README.md](./backend/README.md) |
 
 ---
 
@@ -29,9 +29,9 @@ A full-stack desktop & web quantitative stock market strategy backtester built w
    ```bash
    python main.py --browser
    ```
-3. *(Optional, only if editing `Shourya/src/` or `Prakshat/charts/`)* Rebuild the ShadCN frontend bundle:
+3. *(Optional, only if editing `frontend/src/` or `market_data/charts/`)* Rebuild the ShadCN frontend bundle:
    ```bash
-   cd Shourya && npm install && npm run build
+   cd frontend && npm install && npm run build
    ```
 4. Run full automated verification (API endpoints, all 5 strategies, and desktop shell):
    ```bash

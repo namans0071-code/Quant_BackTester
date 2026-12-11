@@ -11,14 +11,14 @@ __pycache__/
 build/
 develop-eggs/
 dist/
-!Shourya/dist/
-!Shourya/dist/**
+!frontend/dist/
+!frontend/dist/**
 downloads/
 eggs/
 .eggs/
 /lib/
-!Shourya/src/lib/
-!Shourya/src/lib/**
+!frontend/src/lib/
+!frontend/src/lib/**
 /lib64/
 parts/
 sdist/
@@ -61,7 +61,7 @@ venv/
 ENV/
 env.bak/
 venv.bak/
-Shourya/node_modules/
+frontend/node_modules/
 node_modules/
 
 # IDE / Editor artifacts

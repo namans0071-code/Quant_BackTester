@@ -1,5 +1,5 @@
 """
-tests/test_api.py - End-to-end tests for Naman's FastAPI endpoints, Prakshat's serializers, and Shourya's built UI.
+tests/test_api.py - End-to-end tests for FastAPI endpoints, chart serializers, and built frontend UI.
 """
 
 import sys  # Python path setup
@@ -10,13 +10,13 @@ if ROOT_DIR not in sys.path:
     sys.path.insert(0, ROOT_DIR)
 
 from fastapi.testclient import TestClient  # FastAPI synchronous test client
-from Naman.api import app  # FastAPI application instance
+from backend.api import app  # FastAPI application instance
 
 client = TestClient(app)  # Instantiate test client
 
 
 def test_health_and_static_ui():
-    """Verifies /api/health and that Shourya/dist/index.html is served at root '/'."""
+    """Verifies /api/health and that frontend/dist/index.html is served at root '/'."""
     health = client.get("/api/health")
     assert health.status_code == 200
     assert health.json()["status"] == "ok"
@@ -28,7 +28,7 @@ def test_health_and_static_ui():
 
 
 def test_search_and_presets():
-    """Verifies Prakshat's stock search and market presets endpoints."""
+    """Verifies stock search and market presets endpoints."""
     res = client.get("/api/search?q=Reliance&limit=5")
     assert res.status_code == 200
     symbols = [item["symbol"] for item in res.json()["results"]]

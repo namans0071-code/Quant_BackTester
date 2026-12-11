@@ -1,5 +1,5 @@
 *.mp4
-Shourya/node_modules
+frontend/node_modules
 .pytest_cache
 __pycache__
 *.pyc
